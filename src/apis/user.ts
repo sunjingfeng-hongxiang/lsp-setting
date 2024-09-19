@@ -25,9 +25,7 @@ export const getUserInfoApi = () => {
       authoritiesList: (res as any).data.permissions
     }
     try {
-      res.data.authoritiesList = JSON.parse(res.data.authoritiesList as any as string)[
-        'lsp-setting'
-      ]
+      res.data.authoritiesList = JSON.parse(res.data.authoritiesList as any as string)['tjgz-case']
     } catch (error) {
       res.data.authoritiesList = []
     }
