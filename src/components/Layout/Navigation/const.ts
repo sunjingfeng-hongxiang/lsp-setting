@@ -1,5 +1,4 @@
 import router from '@/router'
-import { useUserStore } from '@/stores/user'
 
 type INavigation = {
   label: string
@@ -7,21 +6,16 @@ type INavigation = {
   children?: INavigation
 }[]
 
-export const getRoutesList = (): INavigation => {
-  const result =
-    useUserStore()
-      .getAuthorityRoutesList()
-      .find(route => route.path === '/')?.children ?? []
-
-  const recursion = (navi = result): INavigation =>
-    navi.map(route => ({
-      label: route.meta?.pageName ?? '',
-      routeName: (route.name ?? '') as string,
-      ...(route.children?.length ? { children: recursion(route.children) } : {})
-    })) ?? []
-
-  return recursion(result)
-}
+export const getRoutesList = (): INavigation => [
+  {
+    label: '历史回算',
+    routeName: 'history'
+  },
+  {
+    label: '监控日志',
+    routeName: 'monitor'
+  }
+]
 
 export const getIndex = (navi = getRoutesList(), index = ''): string | undefined => {
   for (let i = 0; i < navi.length; i++) {

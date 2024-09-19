@@ -1,23 +1,7 @@
 /* eslint-disable arrow-body-style */
 import { request } from '@/common/axios'
-import type { IProState } from '@/views/station/const'
-import type { IAreaList } from '../views/station/Operate/const'
-import { areaList, type IStation } from '../views/station/Operate/const'
+import { areaList, type IAreaList, type IProState, type IStation } from '@/views/station/const'
 import { cloneDeep } from 'lodash'
-
-// export const mockApi = () => {
-//   return request<string>({
-//     url: '/login',
-//     method: 'get',
-//     data: {
-//       username: 'admin',
-//       password: 123456
-//     }
-//   }).then(res => {
-//     // 数据处理
-//     return res
-//   })
-// }
 
 // 获取雷达型号列表
 export const getRadarModelListApi = () => {
@@ -197,76 +181,6 @@ export const getStationListApi = (params: {
           proState: item.real_time_flag
         } as any) ?? [])
     )
-    return res
-  })
-}
-
-// 验证站号、站名是否重复
-export const sameVerifyApi = (params: { stationNo?: string; stationName?: string }) => {
-  return request<boolean>({
-    url: '/stationInfo/selectPage',
-    method: 'post',
-    params: {
-      pageNum: 1,
-      pageSize: 99999,
-      stationNo: params.stationNo,
-      stationName: params.stationName
-    }
-  }).then(res => {
-    res.data = Boolean((res.data as any).records?.length)
-    return res
-  })
-}
-
-// 新增/编辑站点
-export const addOrEditStationApi = (data: IStation) => {
-  return request<string>({
-    url: data.stationId ? '/stationInfo/update' : '/stationInfo/add',
-    method: 'post',
-    data: {
-      station_no: data.stationNo,
-      station_name: data.stationName,
-      area: data.area,
-      province: data.province,
-      lon: +data.longitude,
-      lat: +data.latitude,
-      alti: +data.altitude,
-      radar_type: data.radarModelId,
-      radar_classify: data.radarType,
-      id: data.stationId,
-      real_time_flag: data.proState
-    }
-  }).then(res => {
-    // 数据处理
-    return res
-  })
-}
-
-// 批量改变站点生产情况
-export const changeProStateApi = (params: { stationIdList: string[]; proState: IProState }) => {
-  return request({
-    url: '/stationInfo/realTimeFlag',
-    method: 'post',
-    params: {
-      id: params.stationIdList.join(),
-      realTimeFlag: params.proState
-    }
-  }).then(res => {
-    // 数据处理
-    return res
-  })
-}
-
-// 删除站点
-export const deleteStationApi = (params: { stationId: string }) => {
-  return request<string>({
-    url: '/stationInfo/delete',
-    method: 'get',
-    params: {
-      id: params.stationId
-    }
-  }).then(res => {
-    // 数据处理
     return res
   })
 }

@@ -112,11 +112,11 @@
 import { getProvinceListApi } from '@/apis/history'
 import { getStationListApi } from '@/apis/station'
 import type { IPickResponse } from '@/common/axios'
-import type { IAreaList } from '@/views/station/Operate/const'
 import { ArrowRight, Search } from '@element-plus/icons-vue'
 import { checkLimit, radarProductOptions } from './const'
 import type { CheckboxValueType } from 'element-plus'
 import { ElMessage } from 'element-plus'
+import type { IAreaList } from '@/views/station/const'
 
 // 左 - 开始
 // 搜索框

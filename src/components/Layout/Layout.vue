@@ -11,10 +11,10 @@
         </div>
       </div>
       <Navigation />
-      <div class="bottom" @click="toggleDark">
+      <!-- <div class="bottom" @click="toggleDark">
         <img :src="getImgSrc(imgPath, systemStore.dark ? 'apperance-dark' : 'apperance')" />
         <span>{{ systemStore.dark ? '浅色' : '深色' }}模式</span>
-      </div>
+      </div> -->
       <!-- <div class="bottom" @click="openHome">
         <img :src="getImgSrc(imgPath, systemStore.dark ? 'home-dark' : 'home')" />
         <span>回到首页</span>

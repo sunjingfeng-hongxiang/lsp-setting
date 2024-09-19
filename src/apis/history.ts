@@ -1,8 +1,8 @@
 /* eslint-disable arrow-body-style */
 import { request } from '@/common/axios'
 import { dateFormat4 } from '@/common/date'
-import type { IAreaList, IStation } from '@/views/station/Operate/const'
-import { areaList } from '@/views/station/Operate/const'
+import type { IAreaList, IStation } from '@/views/station/const'
+import { areaList } from '@/views/station/const'
 import { dayjs } from 'element-plus'
 import { cloneDeep } from 'lodash'
 
