@@ -3,6 +3,7 @@ import axios, { type AxiosRequestConfig } from 'axios'
 import { CONFIG } from './const'
 import { getToken, removeToken } from './utils'
 import { loginPath, redirectKey } from '@/views/login/const'
+import { iframeGlobalData } from '@/iframe'
 
 export type IResponse<T> = Promise<{
   code: string
@@ -23,6 +24,12 @@ export type IPickResponse<T extends (...args: any[]) => any> = ReturnType<T> ext
 
 export type IPickResponsePackage<T extends (...args: any[]) => any> =
   ReturnType<T> extends IResponsePackage<infer R> ? R : unknown
+
+export type IPickResponseExposed<T extends (...args: any[]) => any> = ReturnType<T> extends Promise<
+  infer R
+>
+  ? R
+  : unknown
 
 const instance = axios.create({
   baseURL: CONFIG.baseUrl,
@@ -45,10 +52,11 @@ instance.interceptors.response.use(
     if (+response.data.code === 200 || (response.status === 200 && response.data instanceof Blob)) {
       return response.data
     } else {
-      const currentPath = router.currentRoute.value.path
+      const rawRouter = iframeGlobalData?.parentRouter ?? router
+      const currentPath = rawRouter.currentRoute.value.path
       if (+response.data.code === 401 && currentPath !== loginPath) {
         removeToken()
-        router.push({
+        rawRouter.push({
           path: loginPath,
           query: currentPath === '/' ? {} : { [redirectKey]: currentPath }
         })

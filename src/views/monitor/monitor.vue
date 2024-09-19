@@ -4,14 +4,14 @@
       <p class="g-decorate">{{ getLabel() }}</p>
       <ul class="filter">
         <li class="left">
-          <span>生产情况：</span>
+          <!-- <span>生产情况：</span>
           <el-select v-model="filterData.business">
             <el-option
               v-for="item in businessOptions"
               :key="item.value"
               :label="item.label"
               :value="item.value" />
-          </el-select>
+          </el-select> -->
           <span>雷达台站：</span>
           <el-tree-select
             v-model="filterData.stationNoList"

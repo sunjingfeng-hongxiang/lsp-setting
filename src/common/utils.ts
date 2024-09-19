@@ -2,6 +2,7 @@ import { tokenKey } from '@/views/login/const'
 import { ElMessage } from 'element-plus'
 import copy from 'copy-to-clipboard'
 import type { Directive } from 'vue'
+import { iframeGlobalData } from '@/iframe'
 
 export function setStorage(key: string, value: any, type: 'local' | 'session' = 'local') {
   const method = type === 'local' ? window.localStorage : window.sessionStorage
@@ -121,3 +122,5 @@ const noDrag = (elementList?: (HTMLElement | undefined)[]) => {
       }
     })
 }
+
+export const getElMessage = () => iframeGlobalData?.ElMessage ?? ElMessage

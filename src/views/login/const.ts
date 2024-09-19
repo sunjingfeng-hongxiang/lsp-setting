@@ -1,5 +1,7 @@
-export const tokenKey = 'ls_token'
+import { iframeGlobalData } from '@/iframe'
 
-export const loginPath = '/login'
+export const tokenKey = iframeGlobalData?.tokenKey ?? 'token-tjgz-case'
 
-export const redirectKey = 'redirect'
+export const loginPath = iframeGlobalData?.loginPath ?? '/login'
+
+export const redirectKey = iframeGlobalData?.redirectKey ?? 'redirect'

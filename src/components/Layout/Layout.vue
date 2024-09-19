@@ -40,6 +40,7 @@ import { useSystemStore } from '@/stores/system'
 import { toggleDark } from '@/common/dark'
 import { getImgSrc } from '@/common/utils'
 import { imgPath } from './const'
+import { iframeGlobalData } from '@/iframe'
 
 const systemStore = useSystemStore()
 
@@ -47,12 +48,17 @@ const systemStore = useSystemStore()
 const openHome = () => {
   window.open(CONFIG.homeUrl)
 }
+
+// 页面标题空白
+const headerHeight = `${iframeGlobalData?.headerHeight ?? 0}px`
 </script>
 
 <style scoped lang="scss">
+/* stylelint-disable value-keyword-case */
 .layout {
   display: flex;
   height: 100%;
+  padding-top: v-bind(headerHeight);
 
   > .header {
     display: flex;

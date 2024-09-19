@@ -1,6 +1,6 @@
 {
   "extends": "@vue/tsconfig/tsconfig.web.json",
-  "include": ["env.d.ts", "src/**/*", "auto-imports.d.ts", "components.d.ts"],
+  "include": ["env.d.ts", "src/**/*", "auto-imports.d.ts", "components.d.ts", "iframe.d.ts"],
   "exclude": ["node_modules", "build/**/*"],
   "compilerOptions": {
     "lib": ["ESNext", "DOM"],
