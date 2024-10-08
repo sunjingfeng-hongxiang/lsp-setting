@@ -42,30 +42,28 @@ export const getDataListApi = (params: {
       pageSize: params.pageSize
     }
   }).then(res => {
-    res.data.records = res.data.records?.map(
-      (item: any, index) =>
-        (({
-          monitorId: String(item.id ?? index),
-          disasterTag: item.disaster_tag,
-          stationName: item.station_name,
-          stationNo: item.station_no,
-          province: item.province,
-          area: item.area,
-          caseStartTime:
-            (item.back_begin_time &&
-              dayjs(item.back_begin_time).add(8, 'hour').format(dateFormat1)) ||
-            '',
-          caseEndTime:
-            (item.back_end_time && dayjs(item.back_end_time).add(8, 'hour').format(dateFormat1)) ||
-            '',
-          productionStartTime: item.begin_date,
-          productionEndTime: item.end_date,
-          orderSubmitTime: item.commit_date,
-          progress: item.progress,
-          orderSubmitTime2: item.commit_time,
-          latestTime: item.date
-        } as any) ?? [])
-    )
+    res.data.records =
+      res.data.records?.map((item: any, index) => ({
+        monitorId: String(item.id ?? index),
+        disasterTag: item.disaster_tag,
+        stationName: item.station_name,
+        stationNo: item.station_no,
+        province: item.province,
+        area: item.area,
+        caseStartTime:
+          (item.back_begin_time &&
+            dayjs(item.back_begin_time).add(8, 'hour').format(dateFormat1)) ||
+          '',
+        caseEndTime:
+          (item.back_end_time && dayjs(item.back_end_time).add(8, 'hour').format(dateFormat1)) ||
+          '',
+        productionStartTime: item.begin_date,
+        productionEndTime: item.end_date,
+        orderSubmitTime: item.commit_date,
+        progress: item.progress,
+        orderSubmitTime2: item.commit_time,
+        latestTime: item.date
+      })) ?? []
     res.data.business = params.business
     return res
   })
