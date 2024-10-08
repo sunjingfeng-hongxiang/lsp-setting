@@ -104,21 +104,18 @@ export const getStationNoOptionsApi = () => {
       pageSize: 99999
     }
   }).then(res => {
-    const records: IStation[] = (res as any).data.records?.map(
-      (item: any) =>
-        (({
-          stationNo: item.station_no,
-          stationName: item.station_name,
-          area: item.area,
-          province: item.province,
-          longitude: String(item.lon),
-          latitude: String(item.lat),
-          altitude: String(item.alti),
-          radarModelId: String(item.radar_type_id),
-          stationId: String(item.id),
-          proState: item.real_time_flag
-        } as any) ?? [])
-    )
+    const records: IStation[] = (res as any).data.records?.map((item: any) => ({
+      stationNo: item.station_no,
+      stationName: item.station_name,
+      area: item.area,
+      province: item.province,
+      longitude: String(item.lon),
+      latitude: String(item.lat),
+      altitude: String(item.alti),
+      radarModelId: String(item.radar_type_id),
+      stationId: String(item.id),
+      proState: item.real_time_flag
+    }))
     const c_areaList: IAreaList = [{ label: '全部', value: '全部', children: cloneDeep(areaList) }]
     formatAreaList(c_areaList)
     function formatAreaList(i_areaList: IAreaList) {
@@ -181,22 +178,19 @@ export const getStationListApi = (params: {
       fuzzy: params.nameOrNo
     }
   }).then(res => {
-    res.data.records = res.data.records?.map(
-      (item: any) =>
-        (({
-          stationNo: item.station_no,
-          stationName: item.station_name,
-          area: item.area,
-          province: item.province,
-          longitude: String(item.lon),
-          latitude: String(item.lat),
-          altitude: String(item.alti),
-          radarModelId: String(item.radar_type_id),
-          radarType: item.radar_classify,
-          stationId: String(item.id),
-          proState: item.real_time_flag
-        } as any) ?? [])
-    )
+    res.data.records = res.data.records?.map((item: any) => ({
+      stationNo: item.station_no,
+      stationName: item.station_name,
+      area: item.area,
+      province: item.province,
+      longitude: String(item.lon),
+      latitude: String(item.lat),
+      altitude: String(item.alti),
+      radarModelId: String(item.radar_type_id),
+      radarType: item.radar_classify,
+      stationId: String(item.id),
+      proState: item.real_time_flag
+    }))
     return res
   })
 }
