@@ -34,16 +34,14 @@ export const getRolesListApi = (params: { pageNum: number; pageSize: number }) =
       pageSize: params.pageSize
     }
   }).then(res => {
-    res.data.records = res.data.records?.map(
-      (item: any) =>
-        (({
-          roleId: String(item.roleId),
-          roleName: item.roleName,
-          creator: item.creator,
-          createTime: item.creationTime,
-          authoritiesList: item.permissions
-        } as any) ?? [])
-    )
+    res.data.records =
+      res.data.records?.map((item: any) => ({
+        roleId: String(item.roleId),
+        roleName: item.roleName,
+        creator: item.creator,
+        createTime: item.creationTime,
+        authoritiesList: item.permissions
+      })) ?? []
     res.data.records.forEach(item => {
       let result: IAllAuthorities
       try {

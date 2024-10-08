@@ -34,17 +34,15 @@ export const getUsersListApi = (params: {
       userName: params.username
     }
   }).then(res => {
-    res.data.records = res.data.records?.map(
-      (item: any) =>
-        (({
-          userId: String(item.id),
-          username: item.username,
-          password: item.clearTextPassword,
-          roleId: String(item.roleId),
-          roleName: item.roleName,
-          createTime: item.creationTime
-        } as any) ?? [])
-    )
+    res.data.records =
+      res.data.records?.map((item: any) => ({
+        userId: String(item.id),
+        username: item.username,
+        password: item.clearTextPassword,
+        roleId: String(item.roleId),
+        roleName: item.roleName,
+        createTime: item.creationTime
+      })) ?? []
     return res
   })
 }
