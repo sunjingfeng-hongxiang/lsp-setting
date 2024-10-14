@@ -19,7 +19,8 @@
 import html2canvas from 'html2canvas'
 import { saveAs } from 'file-saver'
 import { operateList, type IPosition } from './const'
-import { ElLoading, ElMessage, ElButton, ElTooltip, dayjs } from 'element-plus'
+import { ElLoading, ElButton, ElTooltip, dayjs } from 'element-plus'
+import { getElMessage } from '@/common/utils'
 
 type IProps = {
   windowRef?: HTMLDivElement // window引用
@@ -49,14 +50,14 @@ const endShot = (operate: (typeof operateList)[0]['operate']) => {
               [blob.type]: blob
             })
           ])
-          ElMessage.success('复制到剪切板成功！')
+          getElMessage().success('复制到剪切板成功！')
         } else if (operate === 'save') {
           saveAs(blob, `screenshot_${dayjs().format('YYYY-MM-DD')}.png`)
-          ElMessage.success('保存到文件成功！')
+          getElMessage().success('保存到文件成功！')
         }
       } catch (error: any) {
         console.error(error)
-        ElMessage.warning(
+        getElMessage().warning(
           error?.message === 'Document is not focused.' ? '截屏时，请勿离开窗口！' : '操作失败！'
         )
       } finally {

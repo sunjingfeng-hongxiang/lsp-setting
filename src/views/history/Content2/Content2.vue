@@ -15,8 +15,9 @@
 
 <script setup lang="ts">
 import { dateFormat1, dateFormat2 } from '@/common/date'
+import { getElMessage } from '@/common/utils'
 import { Calendar } from '@element-plus/icons-vue'
-import { dayjs, ElMessage } from 'element-plus'
+import { dayjs } from 'element-plus'
 
 const dateTimeRange = ref<[string, string]>(['', ''])
 watch(
@@ -24,15 +25,15 @@ watch(
   () => {
     if (dateTimeRange.value.every(item => Boolean(item))) {
       if (dayjs(dateTimeRange.value[0]).add(12, 'hour').isBefore(dayjs(dateTimeRange.value[1]))) {
-        ElMessage.warning('最多支持12小时范围内的历史回算！')
+        getElMessage().warning('最多支持12小时范围内的历史回算！')
         dateTimeRange.value = ['', '']
       }
       if (dayjs(dateTimeRange.value[0]).isAfter(dayjs(dateTimeRange.value[1]))) {
-        ElMessage.warning('结束时间不得早于开始时间！')
+        getElMessage().warning('结束时间不得早于开始时间！')
         dateTimeRange.value = ['', '']
       }
       if (dayjs(dateTimeRange.value[0]).isSame(dayjs(dateTimeRange.value[1]))) {
-        ElMessage.warning('开始时间和结束时间不能相同！')
+        getElMessage().warning('开始时间和结束时间不能相同！')
         dateTimeRange.value = ['', '']
       }
     }

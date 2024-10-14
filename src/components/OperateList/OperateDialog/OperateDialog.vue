@@ -72,7 +72,7 @@ import {
 import type { IPickResponse } from '@/common/axios'
 import type { IPageType } from './const'
 import { getPageName, repetitionKey, getTipStateOptions, type ITipState, imgPath } from './const'
-import { ElMessage, ElMessageBox } from 'element-plus'
+import { ElMessageBox } from 'element-plus'
 import {
   addDisasterTagApi,
   deleteDisasterTaglApi,
@@ -80,7 +80,7 @@ import {
   getDisasterTaglListApi,
   getNumByDisasterTaglApi
 } from '@/apis/history'
-import { getImgSrc } from '@/common/utils'
+import { getElMessage, getImgSrc } from '@/common/utils'
 import { useSystemStore } from '@/stores/system'
 import Empty from '@/components/Empty/Empty.vue'
 
@@ -143,20 +143,20 @@ const addRadarModel = async () => {
         : addDisasterTagApi)({ dataContent: inputValue.value })
       if (repetitionKey.test(res)) {
         tipState.value = '3'
-        ElMessage.warning(res)
+        getElMessage().warning(res)
       } else {
         tipState.value = '2'
-        ElMessage.success(`新增${getPageName(props.pageType)}成功！`)
+        getElMessage().success(`新增${getPageName(props.pageType)}成功！`)
       }
     } catch (error: any) {
       console.error(error)
-      ElMessage.warning(`新增${getPageName(props.pageType)}失败！`)
+      getElMessage().warning(`新增${getPageName(props.pageType)}失败！`)
     } finally {
       loading.value = false
       getDataList()
     }
   } else {
-    ElMessage.warning(`请输入${getPageName(props.pageType)}！`)
+    getElMessage().warning(`请输入${getPageName(props.pageType)}！`)
   }
 }
 
@@ -191,13 +191,13 @@ const editData = async (
       ? editRadarModelApi
       : editDisasterTaglApi)(originalData)
     if (repetitionKey.test(res)) {
-      ElMessage.warning(res)
+      getElMessage().warning(res)
     } else {
-      ElMessage.success(`${top ? '置顶' : '编辑'}${getPageName(props.pageType)}成功！`)
+      getElMessage().success(`${top ? '置顶' : '编辑'}${getPageName(props.pageType)}成功！`)
     }
   } catch (error: any) {
     console.error(error)
-    ElMessage.warning(`${top ? '置顶' : '编辑'}${getPageName(props.pageType)}失败！`)
+    getElMessage().warning(`${top ? '置顶' : '编辑'}${getPageName(props.pageType)}失败！`)
   } finally {
     loading.value = false
     getDataList()
@@ -242,10 +242,10 @@ const deleteData = async (
   loading.value = true
   try {
     await (props.pageType === 'radar' ? deleteRadarModelApi : deleteDisasterTaglApi)(targetId)
-    ElMessage.success(`删除${getPageName(props.pageType)}成功！`)
+    getElMessage().success(`删除${getPageName(props.pageType)}成功！`)
   } catch (error: any) {
     console.error(error)
-    ElMessage.warning(`删除${getPageName(props.pageType)}失败！`)
+    getElMessage().warning(`删除${getPageName(props.pageType)}失败！`)
   } finally {
     loading.value = false
     getDataList()

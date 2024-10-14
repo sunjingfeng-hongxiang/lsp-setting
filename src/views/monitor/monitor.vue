@@ -147,11 +147,12 @@
 import type { IPickResponse } from '@/common/axios'
 import { dateFormat1, dateFormat2 } from '@/common/date'
 import { getLabel } from '@/components/Layout/Navigation/const'
-import { dayjs, ElMessage, ElMessageBox } from 'element-plus'
+import { dayjs, ElMessageBox } from 'element-plus'
 import type { IBusiness, IMonitor } from './const'
 import { businessOptions, initFilterData } from './const'
 import { getStationNoOptionsApi } from '@/apis/station'
 import { deleteDataApi, getDataListApi } from '@/apis/monitor'
+import { getElMessage } from '@/common/utils'
 
 // 筛选区
 const filterData = ref(initFilterData())
@@ -212,9 +213,9 @@ const deleteData = (monitorId: string) => {
         await deleteDataApi({ monitorId })
         loading.value = false
         getDataList()
-        ElMessage.success('删除历史回算成功！')
+        getElMessage().success('删除历史回算成功！')
       } catch (error: any) {
-        ElMessage.warning('删除历史回算失败！')
+        getElMessage().warning('删除历史回算失败！')
         loading.value = false
         console.error(error)
       }

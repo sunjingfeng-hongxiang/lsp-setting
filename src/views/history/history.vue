@@ -23,7 +23,7 @@
 </template>
 
 <script setup lang="ts">
-import { ElMessage, ElMessageBox } from 'element-plus'
+import { ElMessageBox } from 'element-plus'
 import { titlesList } from './const'
 import Content1 from './Content1/Content1.vue'
 import Content2 from './Content2/Content2.vue'
@@ -31,6 +31,7 @@ import Content3 from './Content3/Content3.vue'
 import Step from './Step/Step.vue'
 import { addHistoryApi } from '@/apis/history'
 import { getLabel } from '@/components/Layout/Navigation/const'
+import { getElMessage } from '@/common/utils'
 
 // 进度条
 const activeStep = ref(1)
@@ -72,17 +73,17 @@ const submit = () => {
             dateTimeRange: dateTimeRange.value,
             disasterTags: disasterTags.value
           })
-          ElMessage.success('新增历史回算成功！')
+          getElMessage().success('新增历史回算成功！')
           contentKey.value++
           activeStep.value = 1
         } catch (error: any) {
-          ElMessage.error('新增历史回算失败！')
+          getElMessage().error('新增历史回算失败！')
           console.error(error)
         } finally {
           loading.value = false
         }
       } else {
-        ElMessage.warning('请将信息填写完整后重试！')
+        getElMessage().warning('请将信息填写完整后重试！')
       }
     })
     .catch(() => {})
