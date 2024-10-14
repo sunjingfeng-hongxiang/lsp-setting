@@ -9,7 +9,7 @@ import { ElementPlusResolver } from 'unplugin-vue-components/resolvers'
 export default defineConfig(({ mode }) => ({
   base: loadEnv(mode, process.cwd()).VITE_BASE_PATH,
   server: {
-    port: 5205,
+    port: 5204,
     proxy: {
       '/api': {
         target: 'http://1.119.169.101:10036/lsp-tianjin',
