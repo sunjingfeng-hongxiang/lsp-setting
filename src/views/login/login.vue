@@ -41,9 +41,9 @@
 
 <script setup lang="ts">
 import { loginApi } from '@/apis/user'
-import { setToken } from '@/common/utils'
+import { getElMessage, setToken } from '@/common/utils'
 import { User, Lock } from '@element-plus/icons-vue'
-import { ElForm, ElMessage } from 'element-plus'
+import { ElForm } from 'element-plus'
 import { redirectKey } from './const'
 
 const router = useRouter()
@@ -63,9 +63,9 @@ const onSubmit = async () => {
         const { data: res } = await loginApi(formData)
         setToken('Bearer ' + res)
         router.push((route.query[redirectKey] ?? '/') as string)
-        ElMessage.success('登录成功！')
+        getElMessage().success('登录成功！')
       } catch (error: any) {
-        ElMessage.error(error.msg || '登录失败！')
+        getElMessage().error(error.msg || '登录失败！')
         console.error(error)
       } finally {
         loading.value = false

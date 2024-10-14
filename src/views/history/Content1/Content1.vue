@@ -115,8 +115,8 @@ import type { IPickResponse } from '@/common/axios'
 import { ArrowRight, Search } from '@element-plus/icons-vue'
 import { checkLimit, radarProductOptions } from './const'
 import type { CheckboxValueType } from 'element-plus'
-import { ElMessage } from 'element-plus'
 import type { IAreaList } from '@/views/station/const'
+import { getElMessage } from '@/common/utils'
 
 // 左 - 开始
 // 搜索框
@@ -183,13 +183,13 @@ const transfer = () => {
   if (leftCheckedStations.value.length) {
     const result = new Set([...rightCheckedStations.value, ...leftCheckedStations.value])
     if (result.size > checkLimit) {
-      ElMessage.warning(`最多选择 ${checkLimit} 个雷达台站！`)
+      getElMessage().warning(`最多选择 ${checkLimit} 个雷达台站！`)
     } else {
       rightCheckedStations.value = result
       resetCheck()
     }
   } else {
-    ElMessage.warning('请至少选中一个台站！')
+    getElMessage().warning('请至少选中一个台站！')
   }
 }
 
