@@ -56,7 +56,7 @@ export const getProvinceListApi = () => {
     res.data = [
       { label: `全国(${records.length})`, value: '全国' },
       ...c_areaList.reduce((acc, cur) => [...acc, ...(cur.children ?? [])], [] as IAreaList)
-    ]
+    ].filter(item => item.value === '山西') // 暂时只保留山西的
     return res
   })
 }
