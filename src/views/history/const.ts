@@ -5,7 +5,7 @@ export const titlesList: { title: string; description?: string }[] = [
   },
   {
     title: '选择时间范围',
-    description: '最多支持12小时范围内的历史回算。'
+    description: '最多支持5天范围内的历史回算。'
   },
   {
     title: '添加灾害标签',
