@@ -1,15 +1,21 @@
 <template>
   <div class="content2">
     <el-date-picker
-      :modelValue="dateTimeRange"
-      @update:modelValue="dateTimeRange = $event ?? ['', '']"
-      type="datetimerange"
-      range-separator="至"
+      :modelValue="startTime"
+      @update:modelValue="changeStartTime($event ?? '')"
+      type="datetime"
       :format="dateFormat2"
       :value-format="dateFormat1"
-      start-placeholder="开始时间"
-      :prefix-icon="Calendar"
-      end-placeholder="结束时间" />
+      placeholder="请选择开始时间"
+      :prefix-icon="Calendar" />
+    <el-date-picker
+      :modelValue="endTime"
+      @update:modelValue="changeEndTime($event ?? '')"
+      type="datetime"
+      :format="dateFormat2"
+      :value-format="dateFormat1"
+      placeholder="请选择时间"
+      :prefix-icon="Calendar" />
   </div>
 </template>
 
@@ -19,38 +25,56 @@ import { getElMessage } from '@/common/utils'
 import { Calendar } from '@element-plus/icons-vue'
 import { dayjs } from 'element-plus'
 
-const dateTimeRange = ref<[string, string]>(['', ''])
-watch(
-  dateTimeRange,
-  () => {
-    if (dateTimeRange.value.every(item => Boolean(item))) {
-      if (dayjs(dateTimeRange.value[0]).add(12, 'hour').isBefore(dayjs(dateTimeRange.value[1]))) {
-        getElMessage().warning('最多支持12小时范围内的历史回算！')
-        dateTimeRange.value = ['', '']
-      }
-      if (dayjs(dateTimeRange.value[0]).isAfter(dayjs(dateTimeRange.value[1]))) {
-        getElMessage().warning('结束时间不得早于开始时间！')
-        dateTimeRange.value = ['', '']
-      }
-      if (dayjs(dateTimeRange.value[0]).isSame(dayjs(dateTimeRange.value[1]))) {
-        getElMessage().warning('开始时间和结束时间不能相同！')
-        dateTimeRange.value = ['', '']
-      }
-    }
-  },
-  {
-    deep: true,
-    immediate: true
+const startTime = ref('')
+const endTime = ref('')
+const changeStartTime = (value: string) => {
+  if (dayjs(value).add(5, 'day').isBefore(dayjs(endTime.value))) {
+    getElMessage().warning('最多支持5天范围内的历史回算！')
+    return
   }
-)
+  if (dayjs(value).isAfter(dayjs(endTime.value))) {
+    getElMessage().warning('开始时间不得晚于结束时间！')
+    return
+  }
+  if (dayjs(value).isSame(dayjs(endTime.value))) {
+    getElMessage().warning('开始时间不得与结束时间相同！')
+    return
+  }
+  startTime.value = value
+  if (value && !endTime.value) {
+    endTime.value = dayjs(startTime.value).add(2, 'hour').format(dateFormat1)
+  }
+}
+const changeEndTime = (value: string) => {
+  if (dayjs(value).subtract(5, 'day').isAfter(dayjs(startTime.value))) {
+    getElMessage().warning('最多支持5天范围内的历史回算！')
+    return
+  }
+  if (dayjs(value).isBefore(dayjs(startTime.value))) {
+    getElMessage().warning('结束时间不得早于开始时间！')
+    return
+  }
+  if (dayjs(value).isSame(dayjs(startTime.value))) {
+    getElMessage().warning('结束时间不得与开始时间相同！')
+    return
+  }
+  endTime.value = value
+  if (value && !startTime.value) {
+    startTime.value = dayjs(endTime.value).subtract(2, 'hour').format(dateFormat1)
+  }
+}
 
 defineExpose({
-  dateTimeRange
+  dateTimeRange: computed(() => [startTime.value, endTime.value] as [string, string])
 })
 </script>
 
 <style scoped lang="scss">
 .content2 {
   padding: 18px 0;
+
+  :deep(> .el-date-editor + .el-date-editor) {
+    margin-left: 8px;
+  }
 }
 </style>
