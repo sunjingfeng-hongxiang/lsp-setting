@@ -1,42 +1,41 @@
 <template>
   <div class="content2">
-    <el-date-picker
+    <ConfirmDatePicker
+      ref="confirmDatePicker1"
       :modelValue="startTime"
-      @update:modelValue="changeStartTime($event ?? '')"
-      type="datetime"
-      :format="dateFormat2"
-      :value-format="dateFormat1"
-      placeholder="请选择开始时间"
-      :prefix-icon="Calendar" />
-    <el-date-picker
+      @update:modelValue="changeStartTime"
+      placeholder="请选择开始时间" />
+    <ConfirmDatePicker
+      ref="confirmDatePicker2"
       :modelValue="endTime"
-      @update:modelValue="changeEndTime($event ?? '')"
-      type="datetime"
-      :format="dateFormat2"
-      :value-format="dateFormat1"
-      placeholder="请选择时间"
-      :prefix-icon="Calendar" />
+      @update:modelValue="changeEndTime"
+      placeholder="请选择结束时间" />
   </div>
 </template>
 
 <script setup lang="ts">
-import { dateFormat1, dateFormat2 } from '@/common/date'
-import { Calendar } from '@element-plus/icons-vue'
+import { dateFormat1 } from '@/common/date'
 import { dayjs, ElMessage } from 'element-plus'
+import ConfirmDatePicker from './ConfirmDatePicker/ConfirmDatePicker.vue'
 
 const startTime = ref('')
 const endTime = ref('')
+const confirmDatePicker1 = ref<InstanceType<typeof ConfirmDatePicker>>()
+const confirmDatePicker2 = ref<InstanceType<typeof ConfirmDatePicker>>()
 const changeStartTime = (value: string) => {
   if (dayjs(value).add(5, 'day').isBefore(dayjs(endTime.value))) {
     ElMessage.warning('最多支持5天范围内的历史回算！')
+    confirmDatePicker1.value?.reset()
     return
   }
   if (dayjs(value).isAfter(dayjs(endTime.value))) {
     ElMessage.warning('开始时间不得晚于结束时间！')
+    confirmDatePicker1.value?.reset()
     return
   }
   if (dayjs(value).isSame(dayjs(endTime.value))) {
     ElMessage.warning('开始时间不得与结束时间相同！')
+    confirmDatePicker1.value?.reset()
     return
   }
   startTime.value = value
@@ -47,14 +46,17 @@ const changeStartTime = (value: string) => {
 const changeEndTime = (value: string) => {
   if (dayjs(value).subtract(5, 'day').isAfter(dayjs(startTime.value))) {
     ElMessage.warning('最多支持5天范围内的历史回算！')
+    confirmDatePicker2.value?.reset()
     return
   }
   if (dayjs(value).isBefore(dayjs(startTime.value))) {
     ElMessage.warning('结束时间不得早于开始时间！')
+    confirmDatePicker2.value?.reset()
     return
   }
   if (dayjs(value).isSame(dayjs(startTime.value))) {
     ElMessage.warning('结束时间不得与开始时间相同！')
+    confirmDatePicker2.value?.reset()
     return
   }
   endTime.value = value
