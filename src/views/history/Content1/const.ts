@@ -67,11 +67,11 @@ export const radarProductOptions: IRadarOptions = [
           {
             label: '组合反射率 CR - V3',
             value: '2000'
-          },
-          {
-            label: '组合反射率 CR - ROSE',
-            value: '2001'
           }
+          // {
+          //   label: '组合反射率 CR - ROSE',
+          //   value: '2001'
+          // }
         ]
       },
       {
@@ -80,11 +80,11 @@ export const radarProductOptions: IRadarOptions = [
           {
             label: '1h累积降水 OHP - V3',
             value: '2020'
-          },
-          {
-            label: '1h累积降水 OHP - ROSE',
-            value: '2021'
           }
+          // {
+          //   label: '1h累积降水 OHP - ROSE',
+          //   value: '2021'
+          // }
         ]
       },
       {
@@ -93,11 +93,11 @@ export const radarProductOptions: IRadarOptions = [
           {
             label: '回波顶高 ET - V3',
             value: '2030'
-          },
-          {
-            label: '回波顶高 ET - ROSE',
-            value: '2031'
           }
+          // {
+          //   label: '回波顶高 ET - ROSE',
+          //   value: '2031'
+          // }
         ]
       },
       {
@@ -106,11 +106,11 @@ export const radarProductOptions: IRadarOptions = [
           {
             label: '垂直积分液态水含量 VIL - V3',
             value: '2040'
-          },
-          {
-            label: '垂直积分液态水含量 VIL - ROSE',
-            value: '2041'
           }
+          // {
+          //   label: '垂直积分液态水含量 VIL - ROSE',
+          //   value: '2041'
+          // }
         ]
       }
       // {
@@ -199,21 +199,21 @@ export const radarProductOptions: IRadarOptions = [
           {
             label: '冰雹 Hail - 按冰雹概率v1.0',
             value: '3000-3'
-          },
-          {
-            label: '冰雹 Hail - 按冰雹概率v2.0',
-            value: '3010-3'
-          },
-
-          {
-            label: '冰雹 Hail - 按尺寸',
-            value: '3030-2'
-          },
-
-          {
-            label: '冰雹 Hail - ROSE',
-            value: '3042'
           }
+          // {
+          //   label: '冰雹 Hail - 按冰雹概率v2.0',
+          //   value: '3010-3'
+          // },
+
+          // {
+          //   label: '冰雹 Hail - 按尺寸',
+          //   value: '3030-2'
+          // },
+
+          // {
+          //   label: '冰雹 Hail - ROSE',
+          //   value: '3042'
+          // }
         ]
       },
       {
@@ -222,28 +222,28 @@ export const radarProductOptions: IRadarOptions = [
           {
             label: '下击暴流 Downburst - 按多参量v1.0',
             value: '3000-4'
-          },
-          {
-            label: '下击暴流 Downburst - 按多参量v2.0',
-            value: '3010-4'
-          },
-          {
-            label: '下击暴流 Downburst - 按散度',
-            value: '3030-3'
-          },
-          {
-            label: '下击暴流 Downburst - ROSE',
-            value: '3040'
           }
+          // {
+          //   label: '下击暴流 Downburst - 按多参量v2.0',
+          //   value: '3010-4'
+          // },
+          // {
+          //   label: '下击暴流 Downburst - 按散度',
+          //   value: '3030-3'
+          // },
+          // {
+          //   label: '下击暴流 Downburst - ROSE',
+          //   value: '3040'
+          // }
         ]
       },
       {
         label: '风暴追踪 STI',
         children: [
-          {
-            label: '风暴追踪 STI - v1.0',
-            value: '3000-5'
-          },
+          // {
+          //   label: '风暴追踪 STI - v1.0',
+          //   value: '3000-5'
+          // },
           {
             label: '风暴追踪 STI - v2.0',
             value: '3010-5'
