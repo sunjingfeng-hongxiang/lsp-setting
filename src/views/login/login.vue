@@ -2,7 +2,6 @@
   <div class="login">
     <div class="center">
       <div class="title">
-        <img v-if="showLogo" src="./images/title.png" />
         <img src="./images/name.png" />
       </div>
       <div class="content">
@@ -46,7 +45,6 @@ import { getElMessage, setToken } from '@/common/utils'
 import { User, Lock } from '@element-plus/icons-vue'
 import { ElForm } from 'element-plus'
 import { redirectKey } from './const'
-import { showLogo } from '@/common/const'
 
 const router = useRouter()
 const route = useRoute()
@@ -98,10 +96,6 @@ const onSubmit = async () => {
       display: flex;
       align-items: center;
       justify-content: center;
-
-      > img {
-        margin-right: 12px;
-      }
     }
 
     > .content {
