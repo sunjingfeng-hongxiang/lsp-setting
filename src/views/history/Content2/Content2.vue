@@ -24,23 +24,8 @@ const endTime = ref('')
 const confirmDatePicker1 = ref<InstanceType<typeof ConfirmDatePicker>>()
 const confirmDatePicker2 = ref<InstanceType<typeof ConfirmDatePicker>>()
 const changeStartTime = (value: string) => {
-  if (dayjs(value).add(5, 'day').isBefore(dayjs(endTime.value))) {
-    getElMessage().warning('最多支持5天范围内的历史回算！')
-    confirmDatePicker1.value?.reset()
-    return
-  }
-  if (dayjs(value).isAfter(dayjs(endTime.value))) {
-    getElMessage().warning('开始时间不得晚于结束时间！')
-    confirmDatePicker1.value?.reset()
-    return
-  }
-  if (dayjs(value).isSame(dayjs(endTime.value))) {
-    getElMessage().warning('开始时间不得与结束时间相同！')
-    confirmDatePicker1.value?.reset()
-    return
-  }
   startTime.value = value
-  if (value && !endTime.value) {
+  if (value) {
     endTime.value = dayjs(startTime.value).add(2, 'hour').format(dateFormat1)
   }
 }
