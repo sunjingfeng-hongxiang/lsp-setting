@@ -11,14 +11,14 @@ export const radarProductOptions: IRadarOptions = [
     label: '基础产品',
     children: [
       {
-        label: '基本反射率',
+        label: '基本反射率因子',
         children: [
           {
-            label: '基本反射率 R - 质控后',
+            label: '基本反射率因子 R - 质控后',
             value: '1000'
           },
           {
-            label: '基本反射率 R - 质控前',
+            label: '基本反射率因子 R - 质控前',
             value: '1001'
           }
         ]
@@ -37,7 +37,7 @@ export const radarProductOptions: IRadarOptions = [
         ]
       },
       {
-        label: '差分反射率因子',
+        label: '差分反射率',
         value: '1020'
       },
       {
@@ -62,14 +62,14 @@ export const radarProductOptions: IRadarOptions = [
     label: '物理量产品',
     children: [
       {
-        label: '组合反射率',
+        label: '组合反射率因子',
         children: [
           {
-            label: '组合反射率 CR - V3',
+            label: '组合反射率因子 CR - V3',
             value: '2000'
           },
           {
-            label: '组合反射率 CR - ROSE',
+            label: '组合反射率因子 CR - ROSE',
             value: '2001'
           }
         ]
