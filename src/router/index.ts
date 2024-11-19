@@ -20,8 +20,13 @@ const routes: RouteRecordRaw[] = [
     path: '/',
     name: 'layout',
     component: Layout,
-    redirect: '/history',
+    redirect: '/case',
     children: [
+      {
+        path: 'case',
+        name: 'case',
+        component: () => import('@/views/case/case.vue')
+      },
       {
         path: 'history',
         name: 'history',
