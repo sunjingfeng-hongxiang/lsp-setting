@@ -8,6 +8,10 @@ type INavigation = {
 
 export const getRoutesList = (): INavigation => [
   {
+    label: '个例查询',
+    routeName: 'case'
+  },
+  {
     label: '历史回算',
     routeName: 'history'
   },
