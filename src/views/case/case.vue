@@ -84,6 +84,11 @@
           <span>{{ (row.caseEndTime && dayjs(row.caseEndTime).format(dateFormat2)) || '' }}</span>
         </template>
       </el-table-column>
+      <el-table-column label="操作" width="100" align="center">
+        <template #default="{ row }: { row: ICase }">
+          <el-button type="primary" link>查看</el-button>
+        </template>
+      </el-table-column>
     </el-table>
     <el-pagination
       v-model:current-page="pageNum"
