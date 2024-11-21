@@ -45,13 +45,15 @@ import { getElMessage, setToken } from '@/common/utils'
 import { User, Lock } from '@element-plus/icons-vue'
 import { ElForm } from 'element-plus'
 import { redirectKey } from './const'
+import { CONFIG } from '@/common/const'
 
 const router = useRouter()
 const route = useRoute()
 
+const lnPro = CONFIG.mode === 'production_ln'
 const formData: Parameters<typeof loginApi>[0] = reactive({
-  username: '',
-  password: ''
+  username: lnPro ? 'admin' : '',
+  password: lnPro ? 'lnsy2024!@#' : ''
 })
 const formRef = ref<InstanceType<typeof ElForm>>()
 const loading = ref(false)
@@ -73,6 +75,7 @@ const onSubmit = async () => {
     }
   })
 }
+lnPro && onMounted(onSubmit)
 </script>
 
 <style scoped lang="scss">

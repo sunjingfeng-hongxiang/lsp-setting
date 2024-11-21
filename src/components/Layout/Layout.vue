@@ -30,10 +30,10 @@ import { getImgSrc } from '@/common/utils'
 import { imgPath } from './const'
 import { iframeGlobalData } from '@/iframe'
 
-const systemStore = useSystemStore()
+const route = useRoute()
 
 // 页面标题空白
-const headerHeight = `${iframeGlobalData?.headerHeight ?? 0}px`
+const headerHeight = route.query.embedded ? '0px' : `${iframeGlobalData?.headerHeight ?? 60}px`
 </script>
 
 <style scoped lang="scss">
