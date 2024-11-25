@@ -84,6 +84,11 @@
           <span>{{ (row.caseEndTime && dayjs(row.caseEndTime).format(dateFormat2)) || '' }}</span>
         </template>
       </el-table-column>
+      <el-table-column label="操作" width="100" align="center">
+        <template #default="{ row }: { row: ICase }">
+          <el-button type="primary" link @click="detail(row)">查看</el-button>
+        </template>
+      </el-table-column>
     </el-table>
     <el-pagination
       v-model:current-page="pageNum"
@@ -104,6 +109,8 @@ import { initFilterData } from './const'
 import { getStationNoOptionsApi } from '@/apis/station'
 import { getDataListApi } from '@/apis/case'
 import { getDisasterTaglListApi } from '@/apis/history'
+import { iframeGlobalData } from '@/iframe'
+import { getElMessage } from '@/common/utils'
 
 // 筛选区
 const filterData = ref(initFilterData())
@@ -156,6 +163,18 @@ async function getDataList() {
     console.error(error)
   } finally {
     loading.value = false
+  }
+}
+
+// 查看
+const detail = (data: ICase) => {
+  if (iframeGlobalData) {
+    iframeGlobalData.parentRouter.push({
+      path: 'station',
+      query: { his: `${data.stationNo}_${data.caseStartTime}00_${data.caseEndTime}00` }
+    })
+  } else {
+    getElMessage().warning('查看失败，此项目需集成在父项目中！')
   }
 }
 </script>
