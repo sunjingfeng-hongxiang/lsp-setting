@@ -6,6 +6,7 @@ interface Window {
     tokenKey: string
     // eslint-disable-next-line @typescript-eslint/consistent-type-imports
     parentRouter: import('vue-router').Router
+    getPageSrc: (page: IPage, index: number) => string
     loginPath: string
     redirectKey: string
     attentionKey: string
