@@ -33,6 +33,7 @@ import { iframeGlobalData } from '@/iframe'
 const route = useRoute()
 
 // 页面标题空白
+// 应该在首页把embedded存到状态管理里，以后用状态管理里的数据来判断
 const headerHeight = route.query.embedded ? '0px' : `${iframeGlobalData?.headerHeight ?? 60}px`
 </script>
 

@@ -1,9 +1,10 @@
 import router from '@/router'
 import axios, { type AxiosRequestConfig } from 'axios'
 import { CONFIG } from './const'
-import { getToken, removeToken } from './utils'
+import { getToken, removeToken, setToken } from './utils'
 import { loginPath, redirectKey } from '@/views/login/const'
 import { iframeGlobalData } from '@/iframe'
+import { loginApi } from '@/apis/user'
 
 export type IResponse<T> = Promise<{
   code: string
@@ -48,7 +49,7 @@ instance.interceptors.request.use(
 
 // 添加响应拦截器
 instance.interceptors.response.use(
-  response => {
+  async response => {
     if (+response.data.code === 200 || (response.status === 200 && response.data instanceof Blob)) {
       return response.data
     } else {
@@ -56,10 +57,24 @@ instance.interceptors.response.use(
       const currentPath = rawRouter.currentRoute.value.path
       if (+response.data.code === 401 && currentPath !== loginPath) {
         removeToken()
-        rawRouter.push({
-          path: loginPath,
-          query: currentPath === '/' ? {} : { [redirectKey]: currentPath }
-        })
+        // 应该在首页把embedded存到状态管理里，以后用状态管理里的数据来判断
+        if (router.currentRoute.value.query.embedded) {
+          try {
+            const { data: res } = await loginApi({
+              username: 'admin',
+              password: 'lnsy2024!@#'
+            })
+            setToken('Bearer ' + res)
+            return instance(response.config)
+          } catch (error: any) {
+            console.error(error)
+          }
+        } else {
+          rawRouter.push({
+            path: loginPath,
+            query: currentPath === '/' ? {} : { [redirectKey]: currentPath }
+          })
+        }
       }
       return Promise.reject(response.data)
     }
