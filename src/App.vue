@@ -10,4 +10,9 @@
 
 <script setup lang="ts">
 import zhCn from 'element-plus/dist/locale/zh-cn.mjs'
+import { useSystemStore } from './stores/system'
+
+const systemStore = useSystemStore()
+
+systemStore.$state.embedded = new URLSearchParams(window.location.search).get('embedded') === 'true'
 </script>

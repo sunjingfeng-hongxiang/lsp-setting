@@ -3,8 +3,20 @@ import router from './index'
 import { loginPath, redirectKey } from '@/views/login/const'
 import { iframeGlobalData } from '@/iframe'
 import { loginApi } from '@/apis/user'
+import { useSystemStore } from '@/stores/system'
 
 router.beforeEach(async to => {
+  if (!getToken() && useSystemStore().$state.embedded) {
+    try {
+      const { data: res } = await loginApi({
+        username: 'admin',
+        password: 'lnsy2024!@#'
+      })
+      setToken('Bearer ' + res)
+    } catch (error: any) {
+      console.error(error)
+    }
+  }
   if (getToken()) {
     if (to.path === loginPath) {
       return '/'
@@ -24,23 +36,9 @@ router.beforeEach(async to => {
         })
         return true
       } else {
-        // 应该在首页把embedded存到状态管理里，以后用状态管理里的数据来判断
-        if (router.currentRoute.value.query.embedded) {
-          try {
-            const { data: res } = await loginApi({
-              username: 'admin',
-              password: 'lnsy2024!@#'
-            })
-            setToken('Bearer ' + res)
-          } catch (error: any) {
-            console.error(error)
-          }
-          return true
-        } else {
-          return {
-            path: loginPath,
-            query: to.path === '/' ? {} : { [redirectKey]: to.path }
-          }
+        return {
+          path: loginPath,
+          query: to.path === '/' ? {} : { [redirectKey]: to.path }
         }
       }
     }

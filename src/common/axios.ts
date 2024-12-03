@@ -5,6 +5,7 @@ import { getToken, removeToken, setToken } from './utils'
 import { loginPath, redirectKey } from '@/views/login/const'
 import { iframeGlobalData } from '@/iframe'
 import { loginApi } from '@/apis/user'
+import { useSystemStore } from '@/stores/system'
 
 export type IResponse<T> = Promise<{
   code: string
@@ -57,8 +58,7 @@ instance.interceptors.response.use(
       const currentPath = rawRouter.currentRoute.value.path
       if (+response.data.code === 401 && currentPath !== loginPath) {
         removeToken()
-        // 应该在首页把embedded存到状态管理里，以后用状态管理里的数据来判断
-        if (router.currentRoute.value.query.embedded) {
+        if (useSystemStore().$state.embedded) {
           try {
             const { data: res } = await loginApi({
               username: 'admin',
