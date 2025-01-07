@@ -1,15 +1,7 @@
 <template>
   <div class="layout">
     <div class="header">
-      <div class="title">
-        <img v-if="showLogo" src="./images/logo.png" />
-        <div>
-          <img
-            v-if="showLogo"
-            :src="getImgSrc(imgPath, systemStore.dark ? 'title-dark' : 'title')" />
-          <p>{{ CONFIG.appName }}</p>
-        </div>
-      </div>
+      <div class="title">{{ CONFIG.appName }}</div>
       <Navigation />
       <!-- <div class="bottom" @click="toggleDark">
         <img :src="getImgSrc(imgPath, systemStore.dark ? 'apperance-dark' : 'apperance')" />
@@ -29,7 +21,7 @@
 </template>
 
 <script setup lang="ts">
-import { CONFIG, showLogo } from '@/common/const'
+import { CONFIG } from '@/common/const'
 import { RouterView } from 'vue-router'
 import Navigation from './Navigation/Navigation.vue'
 import { useSystemStore } from '@/stores/system'
@@ -58,17 +50,12 @@ const headerHeight = `${iframeGlobalData?.headerHeight ?? 0}px`
     background-color: var(--g-bg-2);
 
     > .title {
-      display: flex;
-      align-items: center;
       height: 90px;
-      padding: 0 12px;
       font-size: 24px;
       font-weight: 600;
+      line-height: 90px;
       color: var(--title-color);
-
-      > img {
-        margin-right: 10px;
-      }
+      text-align: center;
     }
 
     > .bottom {
