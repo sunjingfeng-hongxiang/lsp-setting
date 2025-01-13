@@ -30,7 +30,7 @@ const changeStartTime = (value: string) => {
 }
 const changeEndTime = (value: string) => {
   if (dayjs(value).subtract(5, 'day').isAfter(dayjs(startTime.value))) {
-    ElMessage.warning('最多支持5天范围内的历史回算！')
+    ElMessage.warning('最多支持5天范围内的个例回算！')
     confirmDatePicker2.value?.reset()
     return
   }

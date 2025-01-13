@@ -22,7 +22,7 @@ export type IMonitor = Partial<
 
 export const businessOptions: { label: string; value: IBusiness }[] = [
   {
-    label: '历史回算',
+    label: '个例回算',
     value: '1'
   },
   {

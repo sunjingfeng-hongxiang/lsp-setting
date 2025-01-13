@@ -57,7 +57,7 @@
       </el-table-column>
       <el-table-column label="业务类型" align="center">
         <template #default>
-          <span>{{ currentBusiness === '1' ? '历史回算' : '实时' }}</span>
+          <span>{{ currentBusiness === '1' ? '个例回算' : '实时' }}</span>
         </template>
       </el-table-column>
       <template v-if="currentBusiness === '1'">
@@ -201,7 +201,7 @@ async function getDataList() {
 
 // 删除
 const deleteData = (monitorId: string) => {
-  ElMessageBox.confirm(`确定删除历史回算：${monitorId} ？`, '删除', {
+  ElMessageBox.confirm(`确定删除个例回算：${monitorId} ？`, '删除', {
     confirmButtonText: '确定',
     cancelButtonText: '取消',
     type: 'warning'
@@ -212,9 +212,9 @@ const deleteData = (monitorId: string) => {
         await deleteDataApi({ monitorId })
         loading.value = false
         getDataList()
-        ElMessage.success('删除历史回算成功！')
+        ElMessage.success('删除个例回算成功！')
       } catch (error: any) {
-        ElMessage.warning('删除历史回算失败！')
+        ElMessage.warning('删除个例回算失败！')
         loading.value = false
         console.error(error)
       }

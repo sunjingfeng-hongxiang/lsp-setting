@@ -52,7 +52,7 @@ const disasterTags = computed(() => content3Ref.value?.disasterTags)
 // 提交
 const loading = ref(false)
 const submit = () => {
-  ElMessageBox.confirm('确定新增历史回算？', '新增回算', {
+  ElMessageBox.confirm('确定新增个例回算？', '新增回算', {
     confirmButtonText: '确定',
     cancelButtonText: '取消',
     type: 'info'
@@ -72,11 +72,11 @@ const submit = () => {
             dateTimeRange: dateTimeRange.value,
             disasterTags: disasterTags.value
           })
-          ElMessage.success('新增历史回算成功！')
+          ElMessage.success('新增个例回算成功！')
           contentKey.value++
           activeStep.value = 1
         } catch (error: any) {
-          ElMessage.error('新增历史回算失败！')
+          ElMessage.error('新增个例回算失败！')
           console.error(error)
         } finally {
           loading.value = false

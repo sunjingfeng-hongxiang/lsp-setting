@@ -47,7 +47,7 @@ export const getDynamicRoutes: () => RouteRecordRaw[] = () => [
         name: 'history',
         component: () => import('@/views/history/history.vue'),
         meta: {
-          pageName: '历史回算'
+          pageName: '个例回算'
         }
       },
       {
@@ -80,6 +80,14 @@ export const getDynamicRoutes: () => RouteRecordRaw[] = () => [
         component: () => import('@/views/monitor/monitor.vue'),
         meta: {
           pageName: '监控日志'
+        }
+      },
+      {
+        path: 'case',
+        name: 'case',
+        component: () => import('@/views/case/case.vue'),
+        meta: {
+          pageName: '个例查询'
         }
       }
     ]
