@@ -166,14 +166,9 @@ async function getDataList() {
 
 // 查看
 const detail = (data: ICase) => {
-  // if (iframeGlobalData) {
-  //   iframeGlobalData.parentRouter.push({
-  //     path: 'station',
-  //     query: { his: `${data.stationNo}_${data.caseStartTime}00_${data.caseEndTime}00` }
-  //   })
-  // } else {
-  //   getElMessage().warning('查看失败，此项目需集成在父项目中！')
-  // }
+  const query = { his: `${data.stationNo}_${data.caseStartTime}00_${data.caseEndTime}00` }
+  const path = '/lsp-station/?' + new URLSearchParams(query).toString()
+  window.location.href = path
 }
 </script>
 
