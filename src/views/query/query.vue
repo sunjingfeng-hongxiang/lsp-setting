@@ -168,7 +168,7 @@ async function getDataList() {
 const detail = (data: ICase) => {
   const query = { his: `${data.stationNo}_${data.caseStartTime}00_${data.caseEndTime}00` }
   const path = '/lsp-station/?' + new URLSearchParams(query).toString()
-  window.location.href = path
+  window.open(path, '_blank')
 }
 </script>
 
