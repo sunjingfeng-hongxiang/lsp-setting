@@ -12,7 +12,7 @@
 </template>
 
 <script setup lang="ts">
-import { getDisasterTaglListApi } from '@/apis/history'
+import { getDisasterTaglListApi } from '@/apis/caculate'
 import type { IPickResponse } from '@/common/axios'
 import OperateList from '@/components/OperateList/OperateList.vue'
 

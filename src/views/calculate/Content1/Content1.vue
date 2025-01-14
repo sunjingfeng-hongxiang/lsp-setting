@@ -109,7 +109,7 @@
 </template>
 
 <script setup lang="ts">
-import { getProvinceListApi } from '@/apis/history'
+import { getProvinceListApi } from '@/apis/caculate'
 import { getStationListApi } from '@/apis/station'
 import type { IPickResponse } from '@/common/axios'
 import type { IAreaList } from '@/views/station/Operate/const'

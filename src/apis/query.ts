@@ -1,7 +1,7 @@
 /* eslint-disable arrow-body-style */
 import { request } from '@/common/axios'
 import { dateFormat1, dateFormat2 } from '@/common/date'
-import type { ICase } from '@/views/case/const'
+import type { ICase } from '@/views/query/const'
 import { dayjs } from 'element-plus'
 
 // export const mockApi = () => {

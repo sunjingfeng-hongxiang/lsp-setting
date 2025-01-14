@@ -1,7 +1,7 @@
 /* eslint-disable arrow-body-style */
 import { request } from '@/common/axios'
 import { getAuthorityTree } from '@/router'
-import { radarProductOptions } from '@/views/history/Content1/const'
+import { radarProductOptions } from '@/views/calculate/Content1/const'
 import type { IRole } from '@/views/role/Operate/const'
 import { cloneDeep } from 'lodash'
 import type { IAllAuthorities } from './role.const'

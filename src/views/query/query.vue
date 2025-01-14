@@ -1,5 +1,5 @@
 <template>
-  <div class="case g-page" v-loading="loading">
+  <div class="query g-page" v-loading="loading">
     <div class="top">
       <p class="g-decorate">{{ getLabel() }}</p>
       <ul class="filter">
@@ -107,8 +107,8 @@ import { dayjs } from 'element-plus'
 import type { ICase } from './const'
 import { initFilterData } from './const'
 import { getStationNoOptionsApi } from '@/apis/station'
-import { getDataListApi } from '@/apis/case'
-import { getDisasterTaglListApi } from '@/apis/history'
+import { getDataListApi } from '@/apis/query'
+import { getDisasterTaglListApi } from '@/apis/caculate'
 
 // 筛选区
 const filterData = ref(initFilterData())
@@ -178,7 +178,7 @@ const detail = (data: ICase) => {
 </script>
 
 <style scoped lang="scss">
-.case {
+.query {
   display: flex;
   flex-direction: column;
 

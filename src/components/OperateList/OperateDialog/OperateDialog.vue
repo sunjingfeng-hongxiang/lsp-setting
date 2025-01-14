@@ -79,7 +79,7 @@ import {
   editDisasterTaglApi,
   getDisasterTaglListApi,
   getNumByDisasterTaglApi
-} from '@/apis/history'
+} from '@/apis/caculate'
 import { getImgSrc } from '@/common/utils'
 import { useSystemStore } from '@/stores/system'
 import Empty from '@/components/Empty/Empty.vue'

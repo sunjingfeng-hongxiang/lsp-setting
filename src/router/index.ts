@@ -45,10 +45,35 @@ export const getDynamicRoutes: () => RouteRecordRaw[] = () => [
       {
         path: 'history',
         name: 'history',
-        component: () => import('@/views/history/history.vue'),
         meta: {
-          pageName: '个例回算'
-        }
+          pageName: '历史回算'
+        },
+        children: [
+          {
+            path: 'calculate',
+            name: 'calculate',
+            component: () => import('@/views/calculate/calculate.vue'),
+            meta: {
+              pageName: '个例回算'
+            }
+          },
+          {
+            path: 'monitor',
+            name: 'monitor',
+            component: () => import('@/views/monitor/monitor.vue'),
+            meta: {
+              pageName: '监控日志'
+            }
+          },
+          {
+            path: 'query',
+            name: 'query',
+            component: () => import('@/views/query/query.vue'),
+            meta: {
+              pageName: '个例查询'
+            }
+          }
+        ]
       },
       {
         path: 'authority',
@@ -73,22 +98,6 @@ export const getDynamicRoutes: () => RouteRecordRaw[] = () => [
             }
           }
         ]
-      },
-      {
-        path: 'monitor',
-        name: 'monitor',
-        component: () => import('@/views/monitor/monitor.vue'),
-        meta: {
-          pageName: '监控日志'
-        }
-      },
-      {
-        path: 'case',
-        name: 'case',
-        component: () => import('@/views/case/case.vue'),
-        meta: {
-          pageName: '个例查询'
-        }
       }
     ]
   }

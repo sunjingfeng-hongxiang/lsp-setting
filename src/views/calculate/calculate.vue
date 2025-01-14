@@ -1,5 +1,5 @@
 <template>
-  <div class="history g-page">
+  <div class="caculate g-page">
     <p class="g-decorate">{{ getLabel() }}</p>
     <div class="content">
       <Step
@@ -29,7 +29,7 @@ import Content1 from './Content1/Content1.vue'
 import Content2 from './Content2/Content2.vue'
 import Content3 from './Content3/Content3.vue'
 import Step from './Step/Step.vue'
-import { addHistoryApi } from '@/apis/history'
+import { addHistoryApi } from '@/apis/caculate'
 import { getLabel } from '@/components/Layout/Navigation/const'
 
 // 进度条
@@ -90,7 +90,7 @@ const submit = () => {
 </script>
 
 <style scoped lang="scss">
-.history {
+.caculate {
   display: flex;
   flex-direction: column;
 
