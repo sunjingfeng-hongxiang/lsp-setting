@@ -145,6 +145,10 @@ export const radarProductOptions: IRadarOptions = [
       {
         label: '雨雪相态识别',
         value: '2063'
+      },
+      {
+        label: '风暴相对径向速度',
+        value: '2091'
       }
     ]
   },
