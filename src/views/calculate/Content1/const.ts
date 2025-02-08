@@ -38,7 +38,16 @@ export const radarProductOptions: IRadarOptions = [
       },
       {
         label: '差分反射率',
-        value: '1020'
+        children: [
+          {
+            label: '差分反射率 - 质控后',
+            value: '1020'
+          },
+          {
+            label: '差分反射率 - 质控前',
+            value: '1021'
+          }
+        ]
       },
       {
         label: '差分相位移',
@@ -46,7 +55,16 @@ export const radarProductOptions: IRadarOptions = [
       },
       {
         label: '差分相移率',
-        value: '1040'
+        children: [
+          {
+            label: '差分相移率 - 质控后',
+            value: '1040'
+          },
+          {
+            label: '差分相移率 - 质控前',
+            value: '1041'
+          }
+        ]
       },
       {
         label: '相关系数',
