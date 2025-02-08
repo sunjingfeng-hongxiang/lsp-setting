@@ -51,7 +51,16 @@ export const radarProductOptions: IRadarOptions = [
       },
       {
         label: '差分相位移',
-        value: '1030'
+        children: [
+          {
+            label: '差分相位移 - 质控后',
+            value: '1030'
+          },
+          {
+            label: '差分相位移 - 质控前',
+            value: '1031'
+          }
+        ]
       },
       {
         label: '差分相移率',
@@ -68,11 +77,29 @@ export const radarProductOptions: IRadarOptions = [
       },
       {
         label: '相关系数',
-        value: '1050'
+        children: [
+          {
+            label: '相关系数 - 质控后',
+            value: '1050'
+          },
+          {
+            label: '相关系数 - 质控前',
+            value: '1051'
+          }
+        ]
       },
       {
         label: '谱宽',
-        value: '1060'
+        children: [
+          {
+            label: '谱宽 - 质控后',
+            value: '1060'
+          },
+          {
+            label: '谱宽 - 质控前',
+            value: '1061'
+          }
+        ]
       }
     ]
   },
