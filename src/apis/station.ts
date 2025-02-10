@@ -221,7 +221,7 @@ export const addOrEditStationApi = (data: IStation) => {
     method: 'post',
     data: {
       station_no: data.stationNo,
-      station_name: data.stationName,
+      stationName: data.stationName,
       area: data.area,
       province: data.province,
       lon: +data.longitude,
