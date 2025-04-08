@@ -6,4 +6,4 @@ export const CONFIG = {
   baseUrl: import.meta.env.VITE_BASE_URL
 }
 
-export const showLogo = import.meta.env.MODE !== 'production'
+export const showLogo = false
