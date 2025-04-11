@@ -3,7 +3,8 @@ export const CONFIG = {
   authorityRoute: true,
   mode: import.meta.env.MODE,
   basePath: import.meta.env.VITE_BASE_PATH,
-  baseUrl: import.meta.env.VITE_BASE_URL
+  baseUrl: import.meta.env.VITE_BASE_URL,
+  password: import.meta.env.VITE_PASSWORD
 }
 
 export const showLogo = false
