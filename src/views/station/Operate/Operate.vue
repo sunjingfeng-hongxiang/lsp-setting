@@ -37,24 +37,6 @@
               :value="item.value" />
           </el-select>
         </el-form-item>
-        <el-form-item label="经度：" prop="longitude">
-          <el-input
-            :modelValue="formData.longitude"
-            @update:modelValue="formData.longitude = formatNum($event)"
-            clearable
-            placeholder="请输入">
-            <template #append>°</template>
-          </el-input>
-        </el-form-item>
-        <el-form-item label="纬度：" prop="latitude">
-          <el-input
-            :modelValue="formData.latitude"
-            @update:modelValue="formData.latitude = formatNum($event)"
-            clearable
-            placeholder="请输入">
-            <template #append>°</template>
-          </el-input>
-        </el-form-item>
         <el-form-item label="高度：" prop="altitude">
           <el-input
             :modelValue="formData.altitude"
@@ -117,8 +99,6 @@ const props = withDefaults(defineProps<IProps>(), {
     stationName: '',
     area: '',
     province: '',
-    longitude: '',
-    latitude: '',
     altitude: '',
     radarModelId: '',
     radarType: ''
@@ -226,44 +206,6 @@ const formRules: FormRules<IStation> = {
   ],
   area: [{ required: true, message: '请选择', trigger: ['change', 'blur'] }],
   province: [{ required: true, message: '请选择', trigger: ['change', 'blur'] }],
-  longitude: [
-    { required: true, message: '请输入', trigger: ['change', 'blur'] },
-    {
-      validator: (rule, value, callback) => {
-        const verify = () => callback(new Error('请输入10进制经度，-180~180'))
-        if (value === '') {
-          verify()
-          return
-        }
-        const numValue = +value
-        if (isNaN(numValue) || numValue < -180 || numValue > 180) {
-          verify()
-          return
-        }
-        callback()
-      },
-      trigger: ['change', 'blur']
-    }
-  ],
-  latitude: [
-    { required: true, message: '请输入', trigger: ['change', 'blur'] },
-    {
-      validator: (rule, value, callback) => {
-        const verify = () => callback(new Error('请输入10进制纬度，-90~90'))
-        if (value === '') {
-          verify()
-          return
-        }
-        const numValue = +value
-        if (isNaN(numValue) || numValue < -90 || numValue > 90) {
-          verify()
-          return
-        }
-        callback()
-      },
-      trigger: ['change', 'blur']
-    }
-  ],
   altitude: [{ required: true, message: '请输入', trigger: ['change', 'blur'] }],
   radarModelId: [{ required: true, message: '请选择', trigger: ['change', 'blur'] }],
   radarType: [{ required: true, message: '请选择', trigger: ['change', 'blur'] }]

@@ -33,8 +33,6 @@ export const getProvinceListApi = () => {
         stationName: item.station_name,
         area: item.area,
         province: item.province,
-        longitude: String(item.lon),
-        latitude: String(item.lat),
         altitude: String(item.alti),
         radarModelId: String(item.radar_type_id),
         stationId: String(item.id),

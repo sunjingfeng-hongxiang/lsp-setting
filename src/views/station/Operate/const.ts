@@ -7,8 +7,6 @@ export type IStation = {
   stationName: string
   area: string
   province: string
-  longitude: string
-  latitude: string
   altitude: string
   radarModelId: string
   radarType: string
