@@ -111,6 +111,10 @@ export const areaList: IAreaList = [
       {
         label: '湖南',
         value: '湖南'
+      },
+      {
+        label: '江西',
+        value: '江西'
       }
     ]
   },
