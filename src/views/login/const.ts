@@ -1,6 +1,6 @@
 import { iframeGlobalData } from '@/iframe'
 
-export const tokenKey = iframeGlobalData?.tokenKey ?? 'token-tjgz-case'
+export const tokenKey = iframeGlobalData?.tokenKey ?? 'token-convection-case'
 
 export const loginPath = iframeGlobalData?.loginPath ?? '/login'
 
