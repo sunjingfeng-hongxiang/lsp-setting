@@ -1,23 +1,33 @@
 import router from '@/router'
 
+export type IPage = 'case' | 'history' | 'monitor' | 'chart-table1' | 'chart-table2'
+
 type INavigation = {
   label: string
-  routeName?: string
+  routeName?: IPage
   children?: INavigation
 }[]
 
 export const getRoutesList = (): INavigation => [
+  // {
+  //   label: '个例查询',
+  //   routeName: 'case'
+  // },
+  // {
+  //   label: '历史回算',
+  //   routeName: 'history'
+  // },
+  // {
+  //   label: '监控日志',
+  //   routeName: 'monitor'
+  // },
   {
-    label: '个例查询',
-    routeName: 'case'
+    label: '短时强降水',
+    routeName: 'chart-table1'
   },
   {
-    label: '历史回算',
-    routeName: 'history'
-  },
-  {
-    label: '监控日志',
-    routeName: 'monitor'
+    label: '冰雹',
+    routeName: 'chart-table2'
   }
 ]
 

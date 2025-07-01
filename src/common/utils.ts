@@ -1,5 +1,5 @@
 import { tokenKey } from '@/views/login/const'
-import { ElMessage } from 'element-plus'
+import { dayjs, ElMessage } from 'element-plus'
 import copy from 'copy-to-clipboard'
 import type { Directive } from 'vue'
 import { iframeGlobalData } from '@/iframe'
@@ -124,3 +124,80 @@ const noDrag = (elementList?: (HTMLElement | undefined)[]) => {
 }
 
 export const getElMessage = () => iframeGlobalData?.ElMessage ?? ElMessage
+
+//将时间加任意小时  format格式输出，为数字时从中截取n位 format2为输入时间格式
+export const addhour = (
+  time: string,
+  num: number,
+  format: string | number = 'YYYYMMDDHHmm',
+  format2: string = 'YYYYMMDDHHmm',
+  unit: dayjs.ManipulateType = 'hours'
+) => {
+  if (typeof format == 'number') {
+    return dayjs(time, format2).add(num, unit).format(format2.substring(0, format))
+  } else {
+    return dayjs(time, format2).add(num, unit).format(format)
+  }
+}
+
+//返回格式化的结果 保留num位小数
+export function formateVal(value: any, num?: number, nul: string = '--') {
+  if (isUndefind(value)) {
+    return nul
+  } else {
+    if (isNaN(value)) {
+      return value
+    }
+    return getFixed(Number(value), isUndefind(num) ? 5 : num)
+  }
+}
+
+//将时间减任意小时  format格式输出，为数字时从中截取n位 format2为输入时间格式
+export const subhour = (
+  time: string,
+  num: number,
+  format: string | number = 'YYYYMMDDHHmm',
+  format2: string = 'YYYYMMDDHHmm',
+  unit: dayjs.ManipulateType = 'hours'
+) => {
+  if (typeof format == 'number') {
+    return dayjs(time, format2).subtract(num, unit).format(format2.substring(0, format))
+  } else {
+    return dayjs(time, format2).subtract(num, unit).format(format)
+  }
+}
+
+//将时间格式输出
+export const timeFormat = (
+  time: string,
+  format: string = 'YYYY-MM-DD HH:mm',
+  format2: string = 'YYYYMMDDHHmm'
+) => dayjs(time, format2).format(format)
+
+//用于判断数据是否为undefind null 999999
+export function isUndefind(val: any) {
+  if (val != 0 && (typeof val == 'undefined' || val > 999990 || !val || val < -9999)) {
+    return true
+  } else {
+    return false
+  }
+}
+
+//取小数位，不补0
+export function getFixed(val: number, num: any) {
+  if (isNumber(val)) {
+    return parseFloat(val.toFixed(isUndefind(num) ? 2 : num))
+  } else {
+    return val
+  }
+}
+
+//验证是否为数字
+export function isNumber(value: any) {
+  const patrn = /^(-)?\d+(\.\d+)?$/
+  if (patrn.exec(value) == null || value == '') {
+    return false
+  } else {
+    return true
+  }
+}

@@ -20,22 +20,38 @@ const routes: RouteRecordRaw[] = [
     path: '/',
     name: 'layout',
     component: Layout,
-    redirect: '/case',
+    redirect: '/chart-table1',
     children: [
+      // {
+      //   path: 'case',
+      //   name: 'case',
+      //   component: () => import('@/views/case/case.vue')
+      // },
+      // {
+      //   path: 'history',
+      //   name: 'history',
+      //   component: () => import('@/views/history/history.vue')
+      // },
+      // {
+      //   path: 'monitor',
+      //   name: 'monitor',
+      //   component: () => import('@/views/monitor/monitor.vue')
+      // },
       {
-        path: 'case',
-        name: 'case',
-        component: () => import('@/views/case/case.vue')
+        path: 'chart-table1',
+        name: 'chart-table1',
+        component: () => import('@/views/chart-table/chart-table.vue'),
+        meta: {
+          pageName: '雷暴'
+        }
       },
       {
-        path: 'history',
-        name: 'history',
-        component: () => import('@/views/history/history.vue')
-      },
-      {
-        path: 'monitor',
-        name: 'monitor',
-        component: () => import('@/views/monitor/monitor.vue')
+        path: 'chart-table2',
+        name: 'chart-table2',
+        component: () => import('@/views/chart-table/chart-table.vue'),
+        meta: {
+          pageName: '降水'
+        }
       }
     ]
   },
