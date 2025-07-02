@@ -27,8 +27,8 @@ const slots = useSlots()
   // box-shadow: 0px 0px 8px 4px rgba(0, 0, 0, 0.04);
   height: 48px;
   padding: 0 16px;
-  background: var(--hyy-paneTitle-bg);
-  border-bottom: var(--hyy-paneTitle-border);
+  background: #fff;
+  border-bottom: 1px solid #e1eaff;
 
   .main {
     display: flex;
@@ -41,10 +41,10 @@ const slots = useSlots()
     }
 
     span {
-      font-family: 'Source Han Sans CN';
+      font-family: 'Source Han Sans CN', sans-serif;
       font-size: 16px;
       font-weight: 600;
-      color: var(--color-paneTitle-txt);
+      color: #191a1e;
     }
   }
 }

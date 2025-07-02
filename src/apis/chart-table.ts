@@ -33,8 +33,8 @@ export function getLastTime(params: lasttime) {
   })
 }
 
-// 雷暴
-export function getThunderstorm(params: thunderstorm) {
+// 短时强降水
+export function getRain(params: thunderstorm) {
   return request({
     url: '/check/getStormListByDate',
     params: params,
@@ -42,10 +42,10 @@ export function getThunderstorm(params: thunderstorm) {
   }).then(res => res)
 }
 
-// 降水
-export function getRain(params: thunderstorm) {
+// 冰雹
+export function getThunderstorm(params: thunderstorm) {
   return request({
-    url: '/check/getRainListByDate',
+    url: '/check/getStormListByDate',
     params: params,
     method: 'get'
   }).then(res => res)

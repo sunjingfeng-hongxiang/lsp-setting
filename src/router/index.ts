@@ -42,7 +42,7 @@ const routes: RouteRecordRaw[] = [
         name: 'chart-table1',
         component: () => import('@/views/chart-table/chart-table.vue'),
         meta: {
-          pageName: '雷暴'
+          pageName: '短时强降水'
         }
       },
       {
@@ -50,7 +50,7 @@ const routes: RouteRecordRaw[] = [
         name: 'chart-table2',
         component: () => import('@/views/chart-table/chart-table.vue'),
         meta: {
-          pageName: '降水'
+          pageName: '冰雹'
         }
       }
     ]

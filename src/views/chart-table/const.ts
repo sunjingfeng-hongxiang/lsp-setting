@@ -1,4 +1,19 @@
-//时间列表
+export type IRegion = 'FUJIAN' | 'ZHEJIANG' | 'HUNAN'
+
+export const regionOptions: { label: string; value: IRegion }[] = [
+  {
+    label: '福建',
+    value: 'FUJIAN'
+  },
+  {
+    label: '浙江',
+    value: 'ZHEJIANG'
+  },
+  {
+    label: '湖南',
+    value: 'HUNAN'
+  }
+]
 
 export const timeOptions = [
   {
@@ -6,16 +21,8 @@ export const timeOptions = [
     key: '03h'
   },
   {
-    name: '0-6h',
-    key: '06h'
-  },
-  {
-    name: '0-24h',
-    key: '24h'
-  },
-  {
-    name: '0-72h',
-    key: '72h'
+    name: '0-12h',
+    key: '12h'
   }
 ]
 
@@ -51,33 +58,3 @@ export const indicatorOptions = [
     key: 'ts'
   }
 ]
-
-export const preOptions = [
-  {
-    name: '0.1-2.5mm',
-    key: '1'
-  },
-  {
-    name: '2.5-8mm',
-    key: '2'
-  },
-  {
-    name: '8-20mm',
-    key: '3'
-  },
-  {
-    name: '≥20mm',
-    key: '4'
-  }
-]
-
-export const eleOptions = {
-  雷暴: {
-    timeOption: timeOptions,
-    thrOption: []
-  },
-  降水: {
-    timeOption: timeOptions,
-    thrOption: preOptions
-  }
-}

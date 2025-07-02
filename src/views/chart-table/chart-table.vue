@@ -6,8 +6,9 @@
         <div>
           空间范围：
           <el-radio-group v-model="space" @change="genal()" size="small">
-            <el-radio value="鄂州">鄂州</el-radio>
-            <el-radio value="机场单点">机场单点</el-radio>
+            <el-radio v-for="item in regionOptions" :value="item.value" :key="item.value">
+              {{ item.label }}
+            </el-radio>
           </el-radio-group>
         </div>
         <div class="time">
@@ -47,7 +48,6 @@
             confirm-text="确定"
             :disabled-date="disableDate"
             :disabled-time="disabledTime" />
-
           <el-tooltip effect="light" content="最新时次" placement="top">
             <span @click="getLast" class="fresh">
               <el-icon>
@@ -109,18 +109,6 @@
             <el-radio value="单时次" size="small">单时次</el-radio>
           </el-radio-group>
         </div>
-        <div v-if="thresholdList.indexOf(titName) != -1">
-          {{ titName }}阈值：
-          <el-radio-group v-model="threshold" @change="Switchingchart">
-            <el-radio
-              v-for="item in thresholdOptions"
-              :key="item.key"
-              :value="item.key"
-              size="small"
-              >{{ item.name }}</el-radio
-            >
-          </el-radio-group>
-        </div>
       </div>
     </div>
     <div class="bottom-graph">
@@ -141,40 +129,16 @@
         </div>
         <!-- 表格 -->
         <el-table
-          v-if="titName == '雷暴'"
           empty-text="暂无数据"
           :data="tableData"
           class="com-stripe-table"
           v-loading="loading">
-          <!-- <el-table-column prop="stime" label="起报时间" /> -->
           <el-table-column prop="time" :label="'预报时效'" />
           <el-table-column prop="acc" label="准确率(ACC)" />
           <el-table-column prop="po" label="漏报率(PO)" />
           <el-table-column prop="far" label="空报率(FAR)" />
           <el-table-column prop="pod" label="命中率(POD)" />
           <el-table-column prop="ts" label="TS评分(TS)" />
-        </el-table>
-        <el-table
-          v-if="isThreshold"
-          empty-text="暂无数据"
-          :data="thresholdtableData"
-          class="com-stripe-table"
-          v-loading="loading">
-          <el-table-column prop="time" width="130" :label="'预报时效'" />
-          <el-table-column
-            v-for="item in indicatorOptions"
-            :key="item.key"
-            prop=""
-            :label="item.name + item.label"
-            show-overflow-tooltip>
-            <el-table-column
-              v-for="level in thresholdOptions"
-              :key="level.key"
-              :prop="item.key + level.key"
-              width="130"
-              :label="level.name"
-              show-overflow-tooltip />
-          </el-table-column>
         </el-table>
       </div>
     </div>
@@ -186,11 +150,11 @@ import * as echarts from 'echarts'
 import { useRouter, useRoute } from 'vue-router'
 import { addhour, formateVal, subhour, timeFormat } from '@/common/utils'
 import { RefreshRight } from '@element-plus/icons-vue'
-import { indicatorOptions, eleOptions } from './const'
+import { indicatorOptions, timeOptions, regionOptions } from './const'
 import { langObj } from '@/common/date'
 import PaneTitle from './PaneTitle/PaneTitle.vue'
 import { dayjs } from 'element-plus'
-import { getLastTime, getThunderstorm, getRain } from '@/apis/chart-table'
+import { getLastTime, getThunderstorm } from '@/apis/chart-table'
 import DatePicker from 'vue-datepicker-next'
 import 'vue-datepicker-next/index.css'
 
@@ -203,41 +167,31 @@ const rangeTime = ref<any>([])
 const t = ref<any>()
 const lastTime = ref<string>()
 
-const timeOptionsInnner = ref(eleOptions['雷暴'].timeOption)
-const thresholdOptions = ref(eleOptions['降水'].thrOption)
+const timeOptionsInnner = ref(timeOptions)
 
 //限制用户选择时间
 function disabledTime(time: Date) {
   let curTime = dayjs(time).format('YYYYMMDDHHmm')
   let rightTime = lastTime.value!
-  return curTime > rightTime || Number(curTime) < 202504130000
+  return curTime > rightTime
 }
 function disableDate(date: Date) {
   let curDate = dayjs(date).format('YYYYMMDD')
   let rightDate = lastTime.value!
-  return curDate > rightDate || Number(curDate) < 20250413
+  return curDate > rightDate
 }
 
 // 操作栏
-const space = ref('鄂州')
+const space = ref(regionOptions[0].value)
 const interval = ref(timeOptionsInnner.value[0].key)
 const indicator = ref('acc')
 const CheckType = ref('多时次')
-const threshold = ref(thresholdOptions.value[0].key)
-const thresholdList = ['降水']
-const isThreshold = computed(() => thresholdList.indexOf(titName.value) != -1)
 
 // 判断路由
-let titName = ref('雷暴')
+let titName = ref('短时强降水')
 function resetData(newValue: any) {
   titName.value = newValue.meta.pageName
-  const info = eleOptions[titName.value as keyof typeof eleOptions]
-  //切换预报时效列表
-  timeOptionsInnner.value = info.timeOption
   interval.value = timeOptionsInnner.value[0].key
-  //切换阈值列表
-  thresholdOptions.value = info.thrOption
-  threshold.value = info.thrOption.length ? thresholdOptions.value[0].key : ''
   getTime()
 }
 
@@ -247,7 +201,6 @@ function getLast() {
 
 // 表格数据
 const tableData = ref<any[]>([])
-const thresholdtableData = ref<any[]>([])
 
 // 树状图
 let myChart: any
@@ -346,7 +299,7 @@ const loading = ref(false)
 // 获取最新时间
 function getTime() {
   let param = {
-    area: 'sfairport',
+    area: 'qiangduiliu',
     dataType: getDataType(titName.value, interval.value)
   }
   getLastTime(param).then(res => {
@@ -355,16 +308,12 @@ function getTime() {
     lastTime.value = etime
     rangeTime.value = [stime, etime]
     t.value = etime
-    if (titName.value == '雷暴') {
-      getStormData()
-    } else if (isThreshold.value) {
-      getThresholdData()
-    }
+    getStormData()
   })
 }
 
 function genal() {
-  isThreshold.value ? getThresholdData() : getStormData()
+  getStormData()
 }
 
 //标题文字
@@ -378,11 +327,10 @@ const getTitleTxt = (type: string) => {
   } else {
     time = `起报时次${timeFormat(t.value, 'YYYY-MM-DD HH:mm')}`
   }
-  const thr = thresholdOptions.value.find(item => item.key == threshold.value)
   const prefix = `${time} ${titName.value}`
   if (type == 'chart') {
     const info = indicatorOptions.find(item => item.key == indicator.value)
-    return `${prefix} ${isThreshold.value ? thr?.name : ''} ${info?.name} 检验`
+    return `${prefix} ${info?.name} 检验`
   } else {
     return `${prefix} 检验`
   }
@@ -433,51 +381,6 @@ function getStormData() {
     })
 }
 
-// 获取有阈值的数据-降水
-async function getThresholdData() {
-  thresholdtableData.value = []
-  loading.value = true
-  let param = {
-    checkType: CheckType.value,
-    forecastTimeliness: getForecastTimeliness(titName.value, interval.value),
-    spaceArea: space.value,
-    startTime: subhour(CheckType.value == '多时次' ? rangeTime.value[0] : t.value, 8),
-    endTime: CheckType.value == '多时次' ? subhour(rangeTime.value[1], 8) : ''
-  }
-  const info = {
-    降水: {
-      time: 'hours',
-      name: '小时'
-    }
-  }
-  const list: any[] = []
-  try {
-    const res = await getRain(param)
-    res.data.forEach((item: any) => {
-      const diff = dayjs(item.ftime, timeType).diff(
-        dayjs(item.stime, timeType),
-        info[titName.value as keyof typeof info].time as any
-      )
-      item['xAxis'] = diff
-      item['time'] = diff + info[titName.value as keyof typeof info].name
-      indicatorOptions.forEach(ele => {
-        thresholdOptions.value.forEach(level => {
-          const a = ele.key + level.key
-          if (item[a] >= 999 || item[a] == '999' || item[a] == null || item[a] == undefined) {
-            item[a] = '--'
-          } else if (!isNaN(item[a])) {
-            item[a] = formateVal(item[a], 2, '--')
-          }
-        })
-      })
-      list.push(item)
-    })
-  } catch (error) {}
-  thresholdtableData.value = list
-  getCropData()
-  loading.value = false
-}
-
 // 切换柱状图
 function Switchingchart() {
   getCropData()
@@ -488,17 +391,10 @@ function getCropData() {
   let name: any = []
   let dddd: any = []
 
-  if (!isThreshold.value) {
-    tableData.value.forEach(item => {
-      name.push(item['time'])
-      dddd.push(item[indicator.value])
-    })
-  } else {
-    thresholdtableData.value.forEach(item => {
-      name.push(item['time'])
-      dddd.push(item[indicator.value + threshold.value])
-    })
-  }
+  tableData.value.forEach(item => {
+    name.push(item['time'])
+    dddd.push(item[indicator.value])
+  })
   const info = indicatorOptions.find(item => item.key == indicator.value)
 
   myChart.setOption({
@@ -518,7 +414,7 @@ function getCropData() {
 }
 
 const mstep = computed(() => {
-  if (titName.value == '雷暴' && interval.value == '03h') {
+  if (titName.value == '冰雹' && interval.value == '03h') {
     return 6
   } else {
     return 60
@@ -544,10 +440,11 @@ onMounted(() => {
 // 分辨tdd
 function getDataType(type: string, aging: string) {
   let data_type = ''
-  if (type == '雷暴') {
-    data_type = `c_storm${aging}_fcst`
-  } else if (type == '降水') {
-    data_type = `c_rada_qpf${aging}_fcst`
+  aging = aging.replace('h', 'H')
+  if (type == '短时强降水') {
+    data_type = `c_HeavyRain_${aging}_${space.value}_fcst`
+  } else if (type == '冰雹') {
+    data_type = `c_HAIL_${aging}_${space.value}_fcst`
   }
   return data_type
 }
@@ -555,10 +452,10 @@ function getDataType(type: string, aging: string) {
 function getForecastTimeliness(type: string, aging: string) {
   let ftype = ''
   aging = aging.replace('h', 'H')
-  if (type == '雷暴') {
-    ftype = `C_STORM_${aging}`
-  } else if (type == '降水') {
-    ftype = `C_RADA_QPF${aging}`
+  if (type == '短时强降水') {
+    ftype = `C_HeavyRain_${aging}_STATION`
+  } else if (type == '冰雹') {
+    ftype = `C_HAIL_${aging}_STATION`
   }
   return ftype
 }
