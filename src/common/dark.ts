@@ -1,7 +1,8 @@
 import { useSystemStore } from '@/stores/system'
 import { getStorage, setStorage } from './utils'
+import { iframeGlobalData } from '@/iframe'
 
-const darkKey = 'appearance-dark'
+export const darkKey = iframeGlobalData?.darkKey ?? 'sxgz-warning-appearance-dark'
 
 const darkClassName = 'dark'
 

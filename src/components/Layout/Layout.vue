@@ -3,10 +3,10 @@
     <div class="header">
       <div class="title">{{ CONFIG.appName }}</div>
       <Navigation />
-      <!-- <div class="bottom" @click="toggleDark">
+      <div v-if="!iframeEnv" class="bottom" @click="toggleDark">
         <img :src="getImgSrc(imgPath, systemStore.dark ? 'apperance-dark' : 'apperance')" />
         <span>{{ systemStore.dark ? '浅色' : '深色' }}模式</span>
-      </div> -->
+      </div>
     </div>
     <div class="main">
       <router-view v-slot="{ Component, route }">
@@ -28,7 +28,7 @@ import { useSystemStore } from '@/stores/system'
 import { toggleDark } from '@/common/dark'
 import { getImgSrc } from '@/common/utils'
 import { imgPath } from './const'
-import { iframeGlobalData } from '@/iframe'
+import { iframeEnv, iframeGlobalData } from '@/iframe'
 
 const systemStore = useSystemStore()
 
