@@ -12,7 +12,7 @@ export default defineConfig(({ mode }) => ({
     port: 5205,
     proxy: {
       '/api': {
-        target: 'http://1.119.169.101:10036/lsp-tianjin',
+        target: 'http://221.122.67.149:10036/lsp-tianjin',
         changeOrigin: true,
         rewrite: path => path.replace(/^\/api/, '')
       }
